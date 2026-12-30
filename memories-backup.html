@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ذكرياتنا يا عمر ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #fff4f2, #f8e5e2, #f5e9df);
+      color: #704b4b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
+    }
+
+    .album {
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 28px 20px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(120, 75, 75, 0.12);
+    }
+
+    h1 {
+      font-size: 27px;
+      margin: 0 0 8px;
+      color: #a56870;
+    }
+
+    .intro {
+      font-size: 15px;
+      margin-bottom: 22px;
+      color: #927474;
+    }
+
+    .photo-frame {
+      width: 100%;
+      background: #f5e5e3;
+      border-radius: 18px;
+      padding: 10px;
+      margin: auto;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 390px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .caption {
+      font-size: 17px;
+      line-height: 2;
+      margin: 22px 5px 15px;
+      min-height: 90px;
+      color: #704b4b;
+    }
+
+    .counter {
+      color: #b17b82;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      background: #bd858c;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #a96e77;
+      transform: translateY(-2px);
+    }
+
+    .ending {
+      display: none;
+      font-size: 17px;
+      line-height: 2.2;
+      color: #a56870;
+      margin-top: 25px;
+      padding: 15px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #a56870;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .photo-frame img {
+        height: 320px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .caption {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="album">
+
+    <h1>حكاياتنا يا عمر ❤️</h1>
+    <div class="intro">كل صورة وراها حكاية.. وكل حكاية فيها أنتَ</div>
+
+    <div class="photo-frame">
+      <img id="memoryPhoto" src="omar_gallery_photos/photo1.jpg.jpeg" alt="ذكرياتنا">
+    </div>
+
+    <div class="counter" id="counter">1 / 7</div>
+
+    <div class="caption" id="caption">
+      فاكر لما كنت بقولك نفسي أشرب هوت شوكلت معاك؟
+    </div>
+
+    <button id="nextButton" onclick="nextMemory()">
+      لسه في حكاية كمان.. معاك ❤️
+    </button>
+
+    <div class="ending" id="ending">
+      وهنا الألبوم بيخلص.. ❤️
+      <br>
+      بس حكايتنا لسه مكملة
+      <br>
+      ولسه في صور كتير وذكريات أكتر
+      <br>
+      نفسي أعيشها كلها معاك يا عمر.
+      <br>
+      من ملك.. بكل الحب ❤️
+    </div>
+
+    <a class="back" href="index.html">الرجوع للرسالة ❤️</a>
+
+  </div>
+
+  <script>
+    const memories = [
+      {
+        photo: "omar_gallery_photos/photo1.jpg.jpeg",
+        caption: "فاكر لما كنت بقولك نفسي أشرب هوت شوكلت معاك؟ يمكن بالنسبالك كان طلب عادي، بس بالنسبالي كانت أمنية صغيرة اتحققت وأنا معاك.. ودي من التفاصيل اللي بحبها ومش بنساها."
+      },
+      {
+        photo: "omar_gallery_photos/photo2.jpg.jpeg",
+        caption: "خلصت البطولة وخلص معاها اليوم، بس الصورة دي فضلت ذكرى حلوة عندي.. وكل مرة بشوفها بفتكر اليوم ده وإنك كنت معايا."
+      },
+      {
+        photo: "omar_gallery_photos/photo3.jpg.jpeg",
+        caption: "إسكندرية وليلتها الحلوة، ويوم من الأيام اللي بحب أرجعلها في صوري وذكرياتي.. المكان كان حلو، بس وجودك معايا هو اللي خلّى اليوم أحلى."
+      },
+      {
+        photo: "omar_gallery_photos/photo4.jpg.jpeg",
+        caption: "اليوم اللي قررت تعملّي فيه عيد ميلادي في الشغل وتفرّحني وسط يومي.. اليوم ده كان مميز بالنسبالي بشكل كبير، وفرحتي بيه وباهتمامك مش هتتنسي. من أكتر الذكريات اللي هتفضل غالية على قلبي."
+      },
+      {
+        photo: "omar_gallery_photos/photo5.jpg.jpeg",
+        caption: "وأهو الهوت شوكلت اللي كنت بتمناه معاك.. كوبايتين وتفصيلة يمكن شكلها عادي، بس بالنسبالي وراها إحساس وذكرى حلوة أوي. بحب إنك كنت سبب في تحقيق أمنية صغيرة زي دي."
+      },
+      {
+        photo: "omar_gallery_photos/photo6.jpg.jpeg",
+        caption: "العيد كان أحلى بوجودك، والخروجة دي من الذكريات اللي بحب أفتكرها.. بحب إن يبقى لينا أيامنا وتفاصيلنا الخاصة، وأتمنى كل عيد يعدّي علينا وإحنا سوا."
+      },
+      {
+        photo: "omar_gallery_photos/photo7.jpg.jpeg",
+        caption: "وأول صورة لينا سوا.. أول ذكرى متصورة لينا، ومكنتش أعرف وقتها إن الشخص اللي واقف جنبي هيبقى له المكانة دي كلها في قلبي. الصورة دي بداية حكاية أتمنى تكمل العمر كله معاك يا عمر."
+      }
+    ];
+
+    let current = 0;
+
+    function nextMemory() {
+      if (current < memories.length - 1) {
+        current++;
+
+        document.getElementById("memoryPhoto").src =
+          memories[current].photo;
+
+        document.getElementById("caption").textContent =
+          memories[current].caption;
+
+        document.getElementById("counter").textContent =
+          (current + 1) + " / " + memories.length;
+
+        if (current === memories.length - 1) {
+          document.getElementById("nextButton").style.display = "none";
+          document.getElementById("ending").style.display = "block";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
